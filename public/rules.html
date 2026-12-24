@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rules · Call Five</title>
+  <meta name="description" content="How to play Call Five: hands, restrictions, power chips, lives, and difficulty levels." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&display=swap" rel="stylesheet" />
+  <style>
+    :root { --bg:#0f5132; --rim:#261810; --card:#fdfcf8; --ink:#1b221e; --muted:#535f58; --accent:#9e6f1e; --rule:#d4ccc0; }
+    * { box-sizing: border-box; }
+    body { margin:0; background:var(--rim); color:var(--ink); font-family:'DM Sans', system-ui, sans-serif; line-height:1.6; padding:1.5rem 1rem; }
+    main { max-width:720px; margin:0 auto; padding:2rem 1.75rem; background:var(--card); border-radius:14px; border:1px solid #c4bdb0; box-shadow:0 16px 40px rgba(0,0,0,0.35); }
+    h1 { font-family:'Fraunces', Georgia, serif; font-size:2rem; margin:0.5rem 0 0.25rem; }
+    h2 { font-family:'Fraunces', Georgia, serif; font-size:1.25rem; margin:1.75rem 0 0.5rem; border-bottom:1px solid var(--rule); padding-bottom:0.25rem; }
+    p, li { font-size:1rem; }
+    ul { padding-left:1.25rem; }
+    .back { font-size:0.9rem; margin:0; }
+    a { color:var(--accent); }
+    footer { max-width:720px; margin:0 auto; padding:1.25rem 1rem 0.5rem; font-size:0.8rem; color:#c7b8a6; text-align:center; }
+    footer a { color:#e6c47f; }
+    footer p { margin:0.25rem 0; }
+  </style>
+</head>
+<body>
+  <main>
+    <p class="back"><a href="./">← Back to the game</a></p>
+    <h1>How to play</h1>
+    <p>Call Five is a solo five-card trick-taking game played against a fair computer opponent. Each hand gives you a target restriction to satisfy using a standard deck of cards.</p>
+
+    <h2>Cards and suits</h2>
+    <p>There are four classic suits: <strong>Clubs (♣)</strong> and <strong>Spades (♠)</strong> (black), and <strong>Diamonds (♦)</strong> and <strong>Hearts (♥)</strong> (red). Cards rank from 2 (low) up to Ace (high).</p>
+
+    <h2>Playing a hand</h2>
+    <ul>
+      <li>Each player is dealt five cards. The top card of the remaining deck is turned up and sets the trump suit, which beats all other suits.</li>
+      <li>The computer leads first. You must follow the led suit if you can; otherwise you may play any card.</li>
+      <li>The highest card wins the trick: trump beats the led suit, and the led suit beats everything else.</li>
+    </ul>
+
+    <h2>Restrictions and levels</h2>
+    <p>Each hand assigns a restriction from L1 (easiest) to L5 (hardest), such as &ldquo;Win 1 or 2 tricks&rdquo; or &ldquo;Win with Hearts&rdquo;. Hand 1 always begins at L1; later hands move gradually upward through the levels with slight variation.</p>
+    <ul>
+      <li>Clearing a hand awards a power chip matching that hand&apos;s level.</li>
+      <li>Losing a hand costs one life and retries the same restriction with a fresh deal.</li>
+    </ul>
+
+    <h2>Power chips</h2>
+    <p>Power chips are single-use tokens you can spend before Trick 1 or between tricks. Powers can redraw cards, swap with the deck or trump card, peek at the computer&apos;s hand, alter trumps, multiply trick points, or shift who leads.</p>
+
+    <h2>Lives</h2>
+    <p>You start with three lives, and the run ends when your lives reach zero. Whenever you have more than one life left, you can spend one life to redraw your hand or swap the current restriction for a different one of the same level.</p>
+  </main>
+
+  <footer>
+    <p><a href="./">Play Call Five</a> · <a href="privacy.html">Privacy</a></p>
+  </footer>
+</body>
+</html>

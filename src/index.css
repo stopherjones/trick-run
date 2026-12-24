@@ -1,0 +1,107 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Fraunces", Georgia, serif;
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+
+  --color-rim: #261810;
+  --color-wood-deep: #1b100a;
+  --color-felt: #0f5132;
+  --color-felt-edge: #083320;
+  --color-felt-ink: #f5f1e8;
+  --color-felt-muted: #bfd3c6;
+  --color-card: #fdfcf8;
+  --color-card-edge: #c4bdb0;
+  --color-card-back: #7a1c24;
+  --color-suit-red: #c41e2a;
+  --color-suit-black: #1a1e1c;
+  --color-ink: #1b221e;
+  --color-ink-muted: #535f58;
+  --color-accent: #c9963b;
+  --color-accent-hover: #b38028;
+  --color-danger: #a82727;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+    width: 100%;
+    margin: 0;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: var(--color-rim);
+    color: var(--color-felt-ink);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow: hidden;
+  }
+}
+
+:root {
+  --card-w-opp: clamp(40px, min(13.5vw, 10.5dvh), 82px);
+  --card-w-trump: clamp(48px, min(18vw, 14dvh), 102px);
+  --card-w-center: clamp(54px, min(20vw, 16.5dvh), 116px);
+  --card-w-hand: clamp(48px, min(16.2vw, 14.5dvh), 116px);
+}
+
+.playing-card-frame {
+  container-type: inline-size;
+  aspect-ratio: 5 / 7;
+}
+
+.wood-rim {
+  background: linear-gradient(
+    180deg,
+    #342016 0%,
+    #261810 55%,
+    #1c110b 100%
+  );
+}
+
+.felt-surface {
+  background-color: #0f5132;
+  background-image:
+    radial-gradient(
+      ellipse 85% 78% at 50% 44%,
+      rgba(34, 128, 82, 0.42) 0%,
+      rgba(15, 81, 50, 0.15) 54%,
+      rgba(5, 34, 20, 0.72) 100%
+    ),
+    repeating-linear-gradient(
+      0deg,
+      rgba(255, 255, 255, 0.015) 0px,
+      rgba(255, 255, 255, 0.015) 1px,
+      transparent 1px,
+      transparent 3px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      rgba(0, 0, 0, 0.025) 0px,
+      rgba(0, 0, 0, 0.025) 1px,
+      transparent 1px,
+      transparent 3px
+    );
+}
+
+.card-back-pattern {
+  background-color: #7a1c24;
+  background-image:
+    repeating-linear-gradient(
+      45deg,
+      rgba(253, 252, 248, 0.18) 0px,
+      rgba(253, 252, 248, 0.18) 1px,
+      transparent 1px,
+      transparent 7px
+    ),
+    repeating-linear-gradient(
+      -45deg,
+      rgba(253, 252, 248, 0.18) 0px,
+      rgba(253, 252, 248, 0.18) 1px,
+      transparent 1px,
+      transparent 7px
+    );
+}
