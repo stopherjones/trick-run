@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { ChevronDown, ChevronUp } from 'lucide-react';
 
-const FOOTER_KEY = 'call-five:footer:v1';
+const FOOTER_KEY = 'trick-run:footer:v1';
 
 export function SiteFooter() {
   const [open, setOpen] = useState<boolean>(() => {

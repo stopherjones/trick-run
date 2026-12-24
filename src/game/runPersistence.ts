@@ -1,8 +1,10 @@
 import { POWER_CATALOG, RESTRICTION_CATALOG } from './catalog';
 import type { RunState } from './types';
 
-const RUN_KEY = 'wingtricks:run:v2';
-const BEST_KEY = 'wingtricks:best:v1';
+const RUN_KEY = 'trick-run:run:v1';
+const BEST_KEY = 'trick-run:best:v1';
+const LEGACY_RUN_KEY = 'wingtricks:run:v2';
+const LEGACY_BEST_KEY = 'wingtricks:best:v1';
 const FORMAT_VERSION = 2;
 
 function storage(): Storage | null {
@@ -56,7 +58,8 @@ function parseRun(raw: string): RunState | null {
 export function loadSavedRun(): RunState | null {
   try {
     const store = storage();
-    const raw = store?.getItem(RUN_KEY);
+    const raw =
+      store?.getItem(RUN_KEY) ?? store?.getItem(LEGACY_RUN_KEY) ?? null;
     if (!raw) return null;
     const run = parseRun(raw);
     if (!run || run.runOver) return null;
@@ -82,7 +85,9 @@ export function saveRun(run: RunState): void {
 
 export function loadBestHandsCleared(): number {
   try {
-    const raw = storage()?.getItem(BEST_KEY);
+    const store = storage();
+    const raw =
+      store?.getItem(BEST_KEY) ?? store?.getItem(LEGACY_BEST_KEY) ?? null;
     const parsed = raw ? Number(raw) : 0;
     return Number.isFinite(parsed) && parsed > 0 ? Math.floor(parsed) : 0;
   } catch {

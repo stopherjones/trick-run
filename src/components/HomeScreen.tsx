@@ -1,4 +1,4 @@
-import { Play, RotateCcw } from 'lucide-react';
+import { Play, RotateCcw, Trophy } from 'lucide-react';
 import { SuitIcon } from './PlayingCard';
 
 interface HomeScreenProps {
@@ -28,18 +28,19 @@ export function HomeScreen({
             <SuitIcon suit="diamonds" className="w-5 h-5 text-[#e2464f]" />
           </div>
           <h1 className="font-display text-4xl sm:text-5xl font-semibold tracking-tight leading-tight text-felt-ink [text-wrap:balance]">
-            Call Five
+            Trick Run
           </h1>
           <p className="mt-3 text-sm sm:text-[15px] text-felt-muted leading-relaxed">
             A solo five-card trick-taking game. Clear each hand&apos;s restriction
             to earn power chips and keep your run alive.
           </p>
-          {bestHandsCleared > 0 && (
-            <p className="mt-2.5 text-xs text-[#e6c47f] tabular-nums">
-              Best run: {bestHandsCleared}{' '}
-              {bestHandsCleared === 1 ? 'hand' : 'hands'} cleared
-            </p>
-          )}
+          <p className="mt-3 inline-flex items-center justify-center gap-1.5 text-xs sm:text-[13px] text-[#e6c47f] tabular-nums">
+            <Trophy className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+            <span>
+              High score: {bestHandsCleared}{' '}
+              {bestHandsCleared === 1 ? 'hand' : 'hands'} won
+            </span>
+          </p>
         </div>
 
         <div className="flex flex-col gap-2.5">

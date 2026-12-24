@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { Shield } from 'lucide-react';
+import { Shield, Trophy } from 'lucide-react';
 import { SiteFooter } from './components/SiteFooter';
 import { HomeScreen } from './components/HomeScreen';
 import { PlayingCard, SuitIcon } from './components/PlayingCard';
@@ -76,6 +76,7 @@ export default function App() {
   const [bestHandsCleared, setBestHandsCleared] = useState<number>(() =>
     loadBestHandsCleared()
   );
+  const [isNewHighScore, setIsNewHighScore] = useState(false);
   const [screen, setScreen] = useState<'home' | 'game'>('home');
   const [previewChipId, setPreviewChipId] = useState<string | null>(null);
   const [previewLifeline, setPreviewLifeline] = useState<
@@ -91,11 +92,12 @@ export default function App() {
     saveRun(run);
   }, [run]);
 
-  // Keep the local best-run record up to date as hands are cleared.
+  // Keep the local high score (most hands won in a single run) up to date.
   useEffect(() => {
     if (run.handsCleared > bestHandsCleared) {
       setBestHandsCleared(run.handsCleared);
       saveBestHandsCleared(run.handsCleared);
+      setIsNewHighScore(true);
     }
   }, [run.handsCleared, bestHandsCleared]);
 
@@ -136,6 +138,7 @@ export default function App() {
     setPreviewChipId(null);
     setPreviewLifeline(null);
     setDiscardSelection([]);
+    setIsNewHighScore(false);
     setRun(createInitialRun(RULES, Math.random));
     setScreen('game');
   }, [clearPendingTimer]);
@@ -157,8 +160,11 @@ export default function App() {
     setPreviewChipId(null);
     setPreviewLifeline(null);
     setDiscardSelection([]);
+    if (run.runOver) {
+      setIsNewHighScore(false);
+    }
     setRun((prev) => proceedAfterHand(prev, RULES, Math.random));
-  }, [clearPendingTimer]);
+  }, [clearPendingTimer, run.runOver]);
 
   const handleBid = useCallback(
     (bid: number) => {
@@ -475,7 +481,7 @@ export default function App() {
       {/* Top Bar: mahogany rail, 3 clean zones, zero pills */}
       <header className="flex items-center justify-between gap-2 sm:gap-6 px-3 sm:px-6 md:px-8 h-11 sm:h-12 md:h-14 border-b border-black/40 shrink-0 min-w-0">
         <h1 className="font-display text-[15px] sm:text-lg md:text-xl font-semibold tracking-tight text-felt-ink whitespace-nowrap shrink-0">
-          Call Five
+          Trick Run
         </h1>
 
         <div className="flex items-center gap-1.5 sm:gap-3 text-[11px] sm:text-sm text-[#e0d3c2] tabular-nums whitespace-nowrap min-w-0">
@@ -527,6 +533,25 @@ export default function App() {
             <span className="hidden sm:inline text-[#b8a590]">Trick </span>
             <strong className="font-semibold text-felt-ink">
               {trickDisplayNumber}/{RULES.handSize}
+            </strong>
+          </span>
+          <span
+            aria-hidden="true"
+            className="hidden sm:inline text-felt-ink/25"
+          >
+            ·
+          </span>
+          <span
+            className="hidden sm:inline-flex items-center gap-1 shrink-0"
+            aria-label={`High score: ${bestHandsCleared} hands won`}
+          >
+            <Trophy
+              className="w-3.5 h-3.5 text-[#e6b95c]"
+              aria-hidden="true"
+            />
+            <span className="hidden md:inline text-[#b8a590]">Best </span>
+            <strong className="font-semibold text-felt-ink">
+              {bestHandsCleared}
             </strong>
           </span>
         </div>
@@ -667,9 +692,20 @@ export default function App() {
                   )}
 
                   {run.runOver && (
-                    <p className="text-xs text-ink-muted tabular-nums">
-                      Hands cleared: {run.handsCleared}
-                    </p>
+                    <div className="flex flex-col items-center gap-0.5 text-xs text-ink-muted tabular-nums">
+                      <p>
+                        Hands won: <strong className="text-ink">{run.handsCleared}</strong>
+                        <span aria-hidden="true" className="mx-2 text-ink/25">
+                          ·
+                        </span>
+                        High score: <strong className="text-ink">{bestHandsCleared}</strong>
+                      </p>
+                      {isNewHighScore && run.handsCleared > 0 && (
+                        <p className="font-semibold text-[#8c6318]">
+                          New high score
+                        </p>
+                      )}
+                    </div>
                   )}
 
                   <button

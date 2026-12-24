@@ -1,5 +1,5 @@
 {
-  "name": "Call Five",
+  "name": "Trick Run",
   "description": "A minimal solo five-card trick-taking game against a fair, optimal computer opponent.",
   "requestFramePermissions": [],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
